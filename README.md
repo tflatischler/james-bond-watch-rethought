@@ -69,6 +69,28 @@ sizing are done; no hardware built yet. The plan is tracked in
 The first blocker to clear: **selecting the OLED panel** — it gates the antenna
 turn count, the case geometry, and the firmware display path.
 
+## Contributions Welcome
+
+The project is currently in **Phase 0 — Concept & Documentation**.
+
+At this stage, contributions are focused on refining ideas, reviewing concepts, improving documentation, proposing features, discussing technical feasibility, and helping shape the overall direction of the project.
+
+Contributors with experience in any of the following areas are especially welcome:
+
+* Embedded systems and wearable technology
+* Hardware design and electronics
+* NFC, RFID, and wireless communication
+* Industrial and product design
+* User interface and user experience design
+* Documentation and technical writing
+* Open-source project planning
+
+If you would like to contribute, share ideas, or discuss the project, please open an issue or contact the project creator directly.
+
+**Contact:** t.flatischler@icloud.com
+
+All constructive feedback, suggestions, and contributions are appreciated.
+
 ## Credits & licensing
 
 - Electronics base: **ZSWatch** — upstream [ZSWatch/ZSWatch](https://github.com/ZSWatch/ZSWatch),
