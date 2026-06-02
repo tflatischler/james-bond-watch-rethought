@@ -5,17 +5,27 @@ captures *why* choices were made, not just what they are.
 
 ## Electronics base: ZSWatch
 
-The build reuses the [ZSWatch](https://github.com/jakkra/ZSWatch) platform rather
-than designing from scratch:
+The build reuses the [ZSWatch](https://github.com/ZSWatch/ZSWatch) platform
+(created by [jakkra](https://github.com/jakkra/ZSWatch)) rather than designing
+from scratch. Firmware + app live in the main repo; the hardware is split into
+separate KiCad repos (see [`references.md`](references.md)).
 
-- **MCU:** Nordic nRF5340 (dual-core BLE).
-- **Display (stock):** 240×240 round IPS LCD.
-- **Sensors (stock):** IMU, environmental sensors, magnetometer, light sensor,
-  microphone. **No optical heart-rate sensor.**
-- **PCB:** 4-layer, ~38 mm diameter, KiCad sources available.
-- **Case (stock):** designed for 3D printing; `.step` files available.
+- **Module / MCU:** u-blox NORA-B10 (Nordic nRF5340, 128 MHz dual-core, 512 KB
+  RAM, 1 MB flash).
+- **Display (stock):** [1.28" 240×240 round IPS TFT LCD, cap-touch](https://www.buydisplay.com/catalog/product/view/id/1849/s/240x240-round-ips-tft-lcd-display-1-28-capacitive-touch-circle-screen/),
+  30 MHz SPI.
+- **Sensors (stock):** Bosch BMI270 IMU, Bosch BMP581 pressure, ST LIS2MDL
+  magnetometer, Broadcom APDS-9306 light sensor, Knowles SPK0641HT4H I2S mic,
+  Micro Crystal RV-8263-C8 RTC. **No optical heart-rate sensor on the base watch.**
+- **Power:** Nordic nPM1300 PMIC; Macronix MX25U512 64 MB external flash.
+- **PCB:** [Watch-HW](https://github.com/ZSWatch/Watch-HW) — 38 mm diameter,
+  KiCad sources.
+- **Case (stock):** 3D-printed, with an official CNC metal option (v4 was a
+  CNC'd stainless-steel case). `.step` files available.
 
-The `.step` case file is the starting geometry for the custom aluminium body.
+The `.step` case file is the starting geometry for the custom aluminium body —
+and since CNC metal is already a supported option upstream, the approach is
+de-risked.
 
 ## Case: CNC aluminium body
 
@@ -56,7 +66,7 @@ mounting, and firmware changes are required. Accepted as the price of front-side
 |--------------|-------------|-------|
 | Flashlight   | Must-have   | High-CRI LED, switched via MOSFET from a GPIO, optional PWM dimming. Needs a light-exit aperture in the body. Watch battery drains fast under a bright LED — keep an eye on current. |
 | NFC / RFID   | Must-have   | ST25R3916 (reader **and** card emulation, compact). Antenna = front ring loop + ferrite (see above). Resonance cap tuned to coil geometry for 13.56 MHz — the fiddly part, still TODO. |
-| Heart rate   | Nice-to-have| Dropped for now. Would need MAX30102 / MAX86150 on the **back** with a skin-facing optical window — and that window was the only reason to cut the back cover, so dropping it simplifies the build considerably. |
+| Heart rate   | Nice-to-have| Deferred. There is an official [HR Extension board](https://github.com/ZSWatch/Extension-HW) (~16.8 mm, WIP) using a MAX86141 optical AFE + ams OSRAM SFH 7016 LED + Vishay VEMD8082 photodiodes + MAX32664 biometric hub — the realistic path if added later. Any optical HR still needs a skin-facing window on the back, which was the only reason to cut the back cover; deferring it simplifies the build. |
 
 ## NFC chip: ST25R3916
 
@@ -69,7 +79,13 @@ deeper RFID research but won't fit in a watch.)
 
 - [ ] NFC ring-antenna sizing: turns, loop area, and resonance capacitor for
       13.56 MHz in the available space around the OLED.
+      First-pass estimates in [`nfc-antenna.md`](nfc-antenna.md).
 - [ ] Select a specific round AMOLED panel + driver; check Zephyr support.
 - [ ] Adapt the ZSWatch `.step` case to the aluminium body + LED aperture.
 - [ ] Confirm ferrite shield thickness / placement vs. PCB ground plane.
 - [ ] Power budget: LED + NFC active draw vs. watch LiPo capacity.
+
+## Upstream references
+
+All ZSWatch upstream links (repos, hardware, docs, key parts) are collected in
+[`references.md`](references.md).

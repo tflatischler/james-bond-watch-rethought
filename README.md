@@ -27,6 +27,21 @@ The key engineering challenge is making NFC work inside a metal case — solved 
 switching to an OLED display and routing a ring antenna around the panel on the
 front. The full reasoning lives in [`docs/hardware-design.md`](docs/hardware-design.md).
 
+## Concept renders
+
+Early text-to-image concept renders (prompts in
+[`vision/image-prompts.md`](vision/image-prompts.md)). These are illustrative
+concept art, not CAD-accurate.
+
+![Hero render of the watch — CNC aluminium body, round OLED face](vision/renders/watch_3_4.png)
+
+*Three-quarter hero render.*
+
+![Cutaway slice render showing the internal layer stack](vision/renders/watch_slice.png)
+
+*Slice / cutaway view: cover glass, OLED, NFC ring antenna, ferrite, PCB,
+battery, caseback.*
+
 ## Repository structure
 
 ```
@@ -34,10 +49,12 @@ front. The full reasoning lives in [`docs/hardware-design.md`](docs/hardware-des
 ├── README.md                  # this file
 ├── LICENSE
 ├── docs/
-│   └── hardware-design.md     # design decisions, BOM, antenna notes
+│   ├── hardware-design.md     # design decisions, BOM, antenna notes
+│   ├── nfc-antenna.md         # 13.56 MHz ring-antenna sizing
+│   └── references.md          # links to the ZSWatch upstream + key parts
 └── vision/
     ├── image-prompts.md       # text-to-image prompts for concept renders
-    └── renders/               # generated concept renders go here
+    └── renders/               # concept renders (watch_3_4.png, watch_slice.png)
 ```
 
 ## Status
@@ -48,9 +65,14 @@ OLED selection, and adapting the ZSWatch case geometry in CAD.
 
 ## Credits & licensing
 
-- Electronics base: [ZSWatch](https://github.com/jakkra/ZSWatch) by jakkra
-  (hardware + firmware, open source — check its repo for exact license terms).
-- This repo's own files: see [`LICENSE`](LICENSE).
+- Electronics base: **ZSWatch** — upstream [ZSWatch/ZSWatch](https://github.com/ZSWatch/ZSWatch),
+  created by [jakkra](https://github.com/jakkra/ZSWatch). Licensed **GPL-3.0**.
+- Hardware (KiCad) lives in separate repos: [Watch-HW](https://github.com/ZSWatch/Watch-HW),
+  [Extension-HW](https://github.com/ZSWatch/Extension-HW), and others —
+  see [`docs/references.md`](docs/references.md) for the full list.
+- This repo's own files: see [`LICENSE`](LICENSE). Note: a distributed
+  derivative of ZSWatch generally needs to stay GPL-3.0.
+- Full upstream link collection: [`docs/references.md`](docs/references.md).
 
 ## Note on NFC / RFID
 
