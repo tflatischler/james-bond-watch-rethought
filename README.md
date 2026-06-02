@@ -48,6 +48,8 @@ battery, caseback.*
 .
 ├── README.md                  # this file
 ├── LICENSE
+├── ROADMAP.md                 # phased plan, ordered by dependency
+├── TODO.md                    # master task checklist
 ├── docs/
 │   ├── hardware-design.md     # design decisions, BOM, antenna notes
 │   ├── nfc-antenna.md         # 13.56 MHz ring-antenna sizing
@@ -59,9 +61,12 @@ battery, caseback.*
 
 ## Status
 
-**Design phase.** Decisions are being captured in `docs/`; no hardware built yet.
-Next steps: NFC ring-antenna sizing (turns / area / resonance cap for 13.56 MHz),
-OLED selection, and adapting the ZSWatch case geometry in CAD.
+**Design phase.** Concept, design decisions, renders and a first-pass NFC antenna
+sizing are done; no hardware built yet. The plan is tracked in
+[`ROADMAP.md`](ROADMAP.md) and the task list in [`TODO.md`](TODO.md).
+
+The first blocker to clear: **selecting the OLED panel** — it gates the antenna
+turn count, the case geometry, and the firmware display path.
 
 ## Credits & licensing
 
