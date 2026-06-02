@@ -11,5 +11,5 @@
 - I should host them on my GH-Pages hosting platform
 
 ### ToDo
-- [] ask Claude for concept & dev
-- [] create a new page on hosting-page
+- [ ] ask Claude for concept & dev
+- [ ] create a new page on hosting-page
