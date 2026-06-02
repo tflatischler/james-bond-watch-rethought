@@ -87,7 +87,7 @@ The NFC capability is intended for legitimate use: reading, writing and emulatin
 self-education. Don't use it against systems or credentials you don't own or have
 explicit permission to test.
 
-## Disclaimer
+## ⚠️ Disclaimer ⚠️
 
 This project is an unofficial fan-made concept inspired by the design language, gadgets, and themes featured in various James Bond films, video games, and related media. It is intended solely as a creative and educational project.
 
