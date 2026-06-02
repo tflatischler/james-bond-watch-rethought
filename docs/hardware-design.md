@@ -57,8 +57,11 @@ A flat coil behind a typical round LCD barely works — the backlight reflector 
 metal shield-can attenuate the field just like the case does. **OLED panels have
 no backlight and far less metal**, so a front ring antenna becomes viable.
 
-**Cost of this decision:** not a drop-in. Different display driver, different
-mounting, and firmware changes are required. Accepted as the price of front-side NFC.
+**Cost of this decision:** not a drop-in. Round AMOLEDs are QSPI and
+higher-resolution with **no in-tree Zephyr driver**, so a custom display driver +
+partial-render framebuffer strategy is required. Candidate panels and the full
+guideline trade-off are in [`display-selection.md`](display-selection.md).
+Accepted as the price of front-side NFC.
 
 ## Feature decisions
 

@@ -5,6 +5,8 @@ Master task list, grouped by area. Phase context is in [`ROADMAP.md`](ROADMAP.md
 ## Design
 
 - [ ] Select a round AMOLED panel + driver (confirm Zephyr/LVGL support).
+      Leading candidate: 1.2" 390×390 (RM69090/CO5300) — see
+      [`docs/display-selection.md`](docs/display-selection.md).
 - [ ] Fix the OLED outer diameter → final NFC turn count.
 - [ ] Adapt the ZSWatch `.step` case → aluminium body (bezel, crown/buttons,
       LED aperture, antenna + ferrite pocket).

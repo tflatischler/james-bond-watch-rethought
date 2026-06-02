@@ -15,7 +15,9 @@ the technical reasoning behind each choice is in [`docs/`](docs/).
 
 Goal: lock the parts and geometry so nothing downstream is blocked.
 
-- Select a specific round AMOLED panel + driver; confirm Zephyr/LVGL support.
+- Select a specific round AMOLED panel + driver; confirm Zephyr/LVGL support
+  (candidates + guideline trade-offs in
+  [`docs/display-selection.md`](docs/display-selection.md)).
 - Fix the OLED outer diameter → finalize the NFC turn count.
 - Adapt the ZSWatch `.step` case into the aluminium body (bezel, crown/buttons,
   LED aperture, antenna + ferrite pocket).

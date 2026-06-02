@@ -51,6 +51,7 @@ battery, caseback.*
 ├── ROADMAP.md                 # phased plan, ordered by dependency
 ├── TODO.md                    # master task checklist
 ├── docs/
+│   ├── display-selection.md   # round OLED candidates vs. ZSWatch guidelines
 │   ├── hardware-design.md     # design decisions, BOM, antenna notes
 │   ├── nfc-antenna.md         # 13.56 MHz ring-antenna sizing
 │   └── references.md          # links to the ZSWatch upstream + key parts
