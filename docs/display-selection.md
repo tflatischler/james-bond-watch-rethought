@@ -11,11 +11,14 @@ swap is judged against this baseline.
 
 ## The core tension
 
-Round AMOLEDs on the market are almost all **QSPI**, higher-resolution (390–466
-px), and have **no in-tree Zephyr driver**. So going OLED inherently deviates
-from the SPI / 240×240 / in-tree-driver guideline and means writing a Zephyr
-display driver. (Zephyr issue #102333, Jan 2026, confirms there is no CO5300
-driver in-tree.)
+Round AMOLEDs on the market are almost all **QSPI** and higher-resolution
+(390–466 px). Zephyr *does* have an in-tree CO5300 driver
+(`drivers/display/display_co5300.c`), but it's written for **NXP MIPI-DSI hosts**
+(it pulls in `fsl_mipi_dsi.h` and the MCUX DSI host). The nRF5340 has **no MIPI-DSI**
+and drives displays over SPI/QSPI, so that driver does **not** drop in — though it
+is an excellent reference for the panel init sequence. Net: going OLED still means
+writing a QSPI display driver for the nRF5340, just not from scratch. (SH8601 has
+no in-tree driver at all; CO5300 is better positioned reference-wise.)
 
 ## Candidates
 
@@ -32,13 +35,17 @@ driver in-tree.)
    QSPI AMOLED controllers. *Mitigation:* pick a panel whose FPC exposes a
    MIPI-DBI / 4-wire SPI mode, so you stay on the ZSWatch SPI display
    architecture (slower refresh, but compatible).
-2. **No in-tree Zephyr driver.** You will write/port one — base it on the
-   MIPI-DBI / `ili9xxx` pattern. Keep it open (no-blob ethos) and ideally
-   upstream it. This is the real cost of the OLED swap.
+2. **The in-tree driver doesn't fit the nRF5340.** Zephyr's `display_co5300.c`
+   targets NXP MIPI-DSI hosts; the nRF5340 uses QSPI. You'll write a QSPI driver,
+   lifting the init/DCS sequence from the in-tree driver + ESPHome references,
+   written against the MIPI-DBI / QSPI pattern. Keep it open and ideally upstream
+   a QSPI variant (the community wants it — Zephyr issue #102333). This is the
+   real cost of the OLED swap.
 3. **RAM / bandwidth.** Framebuffers: 240²×2 ≈ 115 KB, 390²×2 ≈ 305 KB,
    466²×2 ≈ 434 KB — against 512 KB total RAM and **no PSRAM**. 466×466 nearly
-   fills RAM, so partial/striped LVGL rendering is mandatory. ESP32 AMOLED boards
-   sidestep this with PSRAM that the nRF5340 lacks.
+   fills RAM, so partial/striped LVGL rendering is mandatory. The in-tree CO5300
+   driver even places its full framebuffer in *optional external RAM* (PSRAM) —
+   which the nRF5340 doesn't have. Reinforces 390×390 over 466×466.
 4. **Touch.** On-cell capacitive touch (CST816-class over I2C) matches ZSWatch's
    capacitive touch and Zephyr's input support — this part ports cleanly.
 
