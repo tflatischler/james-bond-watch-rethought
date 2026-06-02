@@ -12,4 +12,4 @@
 
 ### ToDo
 - [ ] ask Claude for concept & dev
-- [ ] create a new page on hosting-page
+- [x] create a new page on hosting-page
