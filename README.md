@@ -86,3 +86,14 @@ The NFC capability is intended for legitimate use: reading, writing and emulatin
 *your own* tags and cards, learning the 13.56 MHz protocols, and security
 self-education. Don't use it against systems or credentials you don't own or have
 explicit permission to test.
+
+## Disclaimer
+
+This project is an unofficial fan-made concept inspired by the design language, gadgets, and themes featured in various James Bond films, video games, and related media. It is intended solely as a creative and educational project.
+
+This project is not affiliated with, endorsed by, sponsored by, or associated with EON Productions, Metro-Goldwyn-Mayer (MGM), Amazon MGM Studios, Ian Fleming Publications, or any other rights holders of the James Bond franchise.
+
+The project was conceived and designed by Tim Flatischler and developed with the assistance of Claude Opus 4.6, an artificial intelligence model created by Anthropic.
+
+"James Bond", "007", and all related names, characters, trademarks, and copyrighted elements are the property of their respective owners. All rights are reserved by those owners.
+
